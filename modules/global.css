@@ -1,0 +1,158 @@
+   
+  :root{
+    --card-shadow:rgba(0, 0, 0, 0.4) 0px 2px 4px, rgba(0, 0, 0, 0.3) 0px 7px 13px -3px, rgba(0, 0, 0, 0.2) 0px -3px 0px inset;
+      --card-btn-hover-bg: #111111;
+  } 
+ 
+.grid-wrap{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.wrap-parent{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(320px , 1fr));
+    gap: 20px;
+    padding: 20px;
+    justify-content: center;
+    align-items: start;
+    width: 100%;
+    max-width: 760px; /* two columns centered */
+    margin: 0 auto;
+
+}
+
+.wrap-parent > div{
+    width: 100%;
+    min-height: 220px; /* responsive min-height so cards can grow if content needs more room */
+    /* make room for the top-left icon */
+    position: relative;
+    padding: min(5em, 8%) 20px 20px 20px;
+    border-radius: 22px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+    flex-direction: column;
+    /* box-shadow: var(--card-shadow) ; */
+    cursor: pointer;
+    transition: 300ms ease;
+    box-sizing: border-box;
+  
+}
+
+.wrap-parent > div h3{
+    font-size: 20px;
+    margin-bottom: 12px;
+    color: #1d1f29;
+    font-weight: 500;
+}
+
+.wrap-parent > div i{
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    font-size: 36px;
+    color: #70a6f1;
+}
+
+
+
+/* Slightly smaller icons on very small devices */
+@media (max-width: 420px) {
+    .wrap-parent > div i{
+        top: 12px;
+        left: 12px;
+        font-size: 30px;
+    }
+}
+
+/* On very small devices allow cards to size to content (single column layouts) */
+@media (max-width: 420px) {
+    .wrap-parent{
+        grid-template-columns: 1fr; /* stack */
+        max-width: 420px;
+    }
+    .wrap-parent > div{
+        height: auto;
+    }
+}
+
+.wrap-parent > div:hover{
+   transform: translateY(-8px);
+   transform: scale(1.02);
+   box-shadow: 0 18px 40px rgba(29, 31, 41, 0.171) ;
+}
+
+
+.footer{
+    display: flex;
+    justify-content:center;
+    align-items: center;
+    width: 50%;
+    font-size: 18px;
+    background-color: #3e72a96d;
+    padding: 30px;
+    border-radius: 22px;
+
+}
+
+
+/* CARD COLORS */
+
+.card1{
+    background-color: #EEF5FF;
+}
+.card2{
+    background-color: #EEF2FF;
+}
+.card3{
+    background-color: #F9F4FF;
+}
+.card4{
+    background-color: #FEFCE5;
+}
+
+.card1:hover i {
+  animation: iconAnimation 1.5s infinite both;
+    animation-delay: 0.3s;
+}
+
+.card2:hover i{
+  animation: card2 2s linear;
+  animation-delay: 0.3s;
+}
+
+.card3:hover i{
+  animation: card3 1.5s infinite alternate;
+  
+}
+
+@keyframes iconAnimation {
+  0%   { transform: scale(1) rotate(0deg); }
+  50%  { transform: scale(1.1) rotate(10deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes card2 {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes card3 {
+  from { transform: rotate(30deg); }
+  to   { transform: rotate(-30deg); }
+}
+
+
+
+
+@media only screen and (max-width: 768px){
+   
+   .wrap-container{
+    height: 100vh;
+   }
+}
